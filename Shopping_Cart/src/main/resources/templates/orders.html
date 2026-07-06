@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="base::layout(~{::section})">
+<head>
+    <meta charset="UTF-8">
+    <title>LuxeCart - Order History</title>
+</head>
+<body>
+    <section>
+        <div class="container py-5">
+            <h2 class="mb-5 fw-bold" style="letter-spacing: -0.05em; color: var(--text-main);">My Orders</h2>
+            
+            <div th:if="${orders == null || orders.isEmpty()}" class="text-center py-5 card shadow-sm">
+                <h4 class="text-muted mb-4">You have no previous orders.</h4>
+                <a href="/" class="btn btn-primary px-4">Continue Shopping</a>
+            </div>
+
+            <div th:if="${orders != null && !orders.isEmpty()}" th:each="order : ${orders}" class="card mb-4 p-0 overflow-hidden">
+                <div class="card-header bg-light p-4 d-flex justify-content-between align-items-center border-bottom">
+                    <div>
+                        <span class="text-muted d-block" style="font-size: 0.85rem; text-transform: uppercase; font-weight: 600;">Order Placed</span>
+                        <strong th:text="${#dates.format(order.orderDate, 'dd MMM yyyy')}">01 Jan 2026</strong>
+                    </div>
+                    <div>
+                        <span class="text-muted d-block" style="font-size: 0.85rem; text-transform: uppercase; font-weight: 600;">Total</span>
+                        <strong th:text="'$' + ${#numbers.formatDecimal(order.totalAmount, 1, 2)}">$0.00</strong>
+                    </div>
+                    <div>
+                        <span class="badge badge-status" th:text="${order.status}">Shipped</span>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-borderless m-0">
+                        <tbody>
+                            <tr th:each="item : ${order.items}" class="border-bottom">
+                                <td class="p-4 align-middle" style="width: 100px;">
+                                    <img th:src="${item.product.imageUrl}" class="rounded shadow-sm" style="width: 80px; height: 80px; object-fit: cover;">
+                                </td>
+                                <td class="p-4 align-middle">
+                                    <h6 class="fw-bold mb-1" th:text="${item.product.name}">Product Name</h6>
+                                    <p class="text-muted small mb-0">Qty: <span th:text="${item.quantity}">1</span></p>
+                                </td>
+                                <td class="p-4 align-middle text-end fw-bold">
+                                    <span th:text="'$' + ${#numbers.formatDecimal(item.price * item.quantity, 1, 2)}">$99.99</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+</body>
+</html>
